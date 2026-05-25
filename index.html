@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Боряна Миткова – Мисис България 2024</title>
+
+  <!-- SEO / Open Graph (за споделяне във Facebook) -->
+  <meta name="description" content="Официалното портфолио на Боряна Миткова – Мисис България 2024 World." />
+  <meta property="og:title" content="Боряна Миткова – Мисис България 2024" />
+  <meta property="og:description" content="Официалното портфолио на Боряна Миткова – Мисис България 2024 World. Модел, актриса и амбасадор на красотата." />
+  <meta property="og:image" content="share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://boryana-mitkova.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ──────────────────────────────────────────────── */
+    :root {
+      --bg:        #faf8f5;
+      --bg2:       #f2ede6;
+      --surface:   #ffffff;
+      --border:    rgba(160,130,100,.18);
+      --gold:      #b8923a;
+      --gold-lt:   #d4b06a;
+      --gold-dim:  rgba(184,146,58,.12);
+      --text:      #1a1410;
+      --text2:     #5a4a3a;
+      --text3:     #8a7a6a;
+      --nav-bg:    rgba(250,248,245,.92);
+      --shadow:    0 8px 40px rgba(80,50,20,.10);
+      --shadow-lg: 0 20px 80px rgba(80,50,20,.18);
+      --radius:    4px;
+      --transition: .45s cubic-bezier(.4,0,.2,1);
+    }
+    [data-theme="dark"] {
+      --bg:        #120e0a;
+      --bg2:       #1c1510;
+      --surface:   #231a12;
+      --border:    rgba(184,146,58,.18);
+      --text:      #f0e8d8;
+      --text2:     #c8b090;
+      --text3:     #8a7a6a;
+      --nav-bg:    rgba(18,14,10,.92);
+      --shadow:    0 8px 40px rgba(0,0,0,.45);
+      --shadow-lg: 0 20px 80px rgba(0,0,0,.60);
+    }
+
+    /* ── RESET ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a  { color: inherit; text-decoration: none; }
+
+    /* ── SCROLLBAR ───────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 99px; }
+
+    /* ── NAV ─────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 72px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 300;
+      letter-spacing: .18em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex; gap: 2.4rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: .68rem;
+      font-weight: 400;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--text2);
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-controls {
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text2);
+      font-family: 'Montserrat', sans-serif;
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: .42rem .9rem;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all .25s;
+    }
+    .ctrl-btn:hover {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* ── HERO ────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      display: flex; align-items: flex-end; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #2a1f14 0%, #0e0a06 60%);
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: .55;
+      transition: opacity 1.2s;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,7,4,.85) 0%, transparent 55%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 0 1.5rem 9vh;
+      animation: fadeUp .9s .2s both;
+    }
+    .hero-eyebrow {
+      font-size: .62rem;
+      font-weight: 400;
+      letter-spacing: .45em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 1.4rem;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 10vw, 7.5rem);
+      font-weight: 300;
+      line-height: .95;
+      color: #faf6f0;
+      letter-spacing: .04em;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+    .hero-sub {
+      margin-top: 1.6rem;
+      font-size: .72rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: rgba(200,176,140,.75);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.4rem; left: 50%; transform: translateX(-50%);
+      z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      font-size: .55rem; letter-spacing: .28em; text-transform: uppercase;
+      color: rgba(200,176,140,.5);
+      animation: bounce 2.5s infinite;
+    }
+    .hero-scroll::after {
+      content:''; display: block;
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    /* ── SECTION COMMONS ─────────────────────────────────────── */
+    section { padding: 8rem 5vw; }
+    .section-label {
+      font-size: .6rem;
+      font-weight: 500;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::after {
+      content:''; flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--gold-dim), transparent);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .divider {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 2rem 0;
+    }
+
+    /* ── ABOUT ───────────────────────────────────────────────── */
+    #about {
+      background: var(--bg2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: center;
+      transition: background var(--transition);
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap::before {
+      content:'';
+      position: absolute; top: -2rem; left: -2rem;
+      width: 60%; height: 60%;
+      border: 1px solid var(--gold);
+      opacity: .3;
+      pointer-events: none;
+    }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-text p {
+      font-size: .92rem;
+      line-height: 1.85;
+      color: var(--text2);
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.4rem;
+      padding-top: 2.4rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: .6rem;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-top: .4rem;
+    }
+
+    /* ── TITLES ──────────────────────────────────────────────── */
+    #titles { background: var(--bg); }
+    .titles-intro {
+      max-width: 620px;
+      font-size: .9rem;
+      line-height: 1.8;
+      color: var(--text2);
+      font-weight: 300;
+      margin-bottom: 4rem;
+    }
+    .titles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .title-card {
+      padding: 2.4rem 2rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+      transition: transform .35s, box-shadow .35s, background var(--transition);
+    }
+    .title-card::before {
+      content:'';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--gold);
+      transition: height .4s;
+    }
+    .title-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .title-card:hover::before { height: 100%; }
+    .title-year {
+      font-size: .6rem;
+      font-weight: 500;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .8rem;
+    }
+    .title-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .title-desc {
+      margin-top: .8rem;
+      font-size: .78rem;
+      color: var(--text3);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* ── GALLERY ─────────────────────────────────────────────── */
+    #gallery { background: var(--bg2); transition: background var(--transition); }
+    .gallery-header { max-width: 500px; margin-bottom: 3rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 1rem;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+    .gallery-item:nth-child(9) { grid-column: span 2; }
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform .7s cubic-bezier(.4,0,.2,1);
+    }
+    .gallery-item:hover .gallery-img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,7,4,.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity .4s;
+      display: flex; align-items: flex-end;
+      padding: 1.5rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay-text {
+      font-size: .62rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+    }
+
+    /* ── MEDIA ───────────────────────────────────────────────── */
+    #media { background: var(--bg); }
+    .media-intro {
+      max-width: 580px;
+      font-size: .9rem;
+      line-height: 1.8;
+      color: var(--text2);
+      font-weight: 300;
+      margin-bottom: 4rem;
+    }
+    .media-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      transition: box-shadow .35s, background var(--transition);
+    }
+    .media-card:hover { box-shadow: var(--shadow); }
+    .media-source {
+      font-size: .58rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .8rem;
+    }
+    .media-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: .8rem;
+    }
+    .media-body {
+      font-size: .78rem;
+      line-height: 1.7;
+      color: var(--text3);
+      font-weight: 300;
+    }
+
+    /* ── CONTACT ─────────────────────────────────────────────── */
+    #contact {
+      background: var(--bg2);
+      text-align: center;
+      transition: background var(--transition);
+    }
+    .contact-inner { max-width: 540px; margin: 0 auto; }
+    .contact-text {
+      font-size: .88rem;
+      line-height: 1.85;
+      color: var(--text2);
+      font-weight: 300;
+      margin: 2rem 0 3rem;
+    }
+    .social-row {
+      display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap;
+      margin-top: 2.4rem;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      border: 1px solid var(--border);
+      padding: .75rem 1.8rem;
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--text2);
+      transition: all .25s;
+      cursor: pointer;
+      background: transparent;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .social-btn:hover {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .social-btn svg { flex-shrink: 0; }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      padding: 2.4rem 5vw;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      background: var(--bg);
+      transition: background var(--transition);
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: .18em;
+      color: var(--gold);
+    }
+    .footer-copy {
+      font-size: .62rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    /* ── LIGHTBOX ────────────────────────────────────────────── */
+    .lb {
+      display: none;
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(5,3,2,.96);
+      align-items: center; justify-content: center;
+    }
+    .lb.open { display: flex; }
+    .lb-img {
+      max-width: 90vw;
+      max-height: 90svh;
+      object-fit: contain;
+      box-shadow: 0 0 120px rgba(0,0,0,.8);
+      animation: fadeUp .3s both;
+    }
+    .lb-close {
+      position: absolute; top: 1.5rem; right: 1.8rem;
+      background: transparent; border: none;
+      color: var(--gold); font-size: 2rem; cursor: pointer;
+      line-height: 1;
+    }
+    .lb-prev, .lb-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: transparent; border: 1px solid rgba(184,146,58,.4);
+      color: var(--gold); font-size: 1.4rem; cursor: pointer;
+      width: 3rem; height: 3rem; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .lb-prev { left: 1.5rem; }
+    .lb-next { right: 1.5rem; }
+    .lb-prev:hover, .lb-next:hover { background: var(--gold-dim); }
+
+    /* ── ANIMATIONS ──────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(28px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s, transform .8s;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #about { grid-template-columns: 1fr; }
+      .about-img-wrap { max-width: 420px; margin: 0 auto; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .gallery-item:nth-child(5),
+      .gallery-item:nth-child(9) { grid-column: span 2; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      section { padding: 5rem 5vw; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(n) { grid-column: span 1; }
+      .stat-grid { grid-template-columns: repeat(3,1fr); gap: .8rem; }
+      .stat-num { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+<!-- ── NAV ──────────────────────────────────────────────────── -->
+<nav>
+  <span class="nav-logo" data-bg="Боряна Миткова" data-en="Boryana Mitkova">Боряна Миткова</span>
+  <ul class="nav-links">
+    <li><a href="#about" data-bg="За мен" data-en="About">За мен</a></li>
+    <li><a href="#titles" data-bg="Титли" data-en="Titles">Титли</a></li>
+    <li><a href="#gallery" data-bg="Галерия" data-en="Gallery">Галерия</a></li>
+    <li><a href="#media" data-bg="Медия" data-en="Media">Медия</a></li>
+    <li><a href="#contact" data-bg="Контакт" data-en="Contact">Контакт</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="ctrl-btn" id="langBtn">EN</button>
+    <button class="ctrl-btn" id="themeBtn">☾</button>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <img class="hero-img" src="photo1.jpg" alt="Боряна Миткова – Мисис България 2024" />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-bg="Мисис България 2024 World" data-en="Mrs. Bulgaria 2024 World">Мисис България 2024 World</p>
+    <h1 class="hero-name">Боряна<br><em>Миткова</em></h1>
+    <p class="hero-sub" data-bg="Модел · Актриса · Амбасадор" data-en="Model · Actress · Ambassador">Модел · Актриса · Амбасадор</p>
+  </div>
+  <div class="hero-scroll" data-bg="Открий повече" data-en="Discover more">Открий повече</div>
+</section>
+
+<!-- ── ABOUT ──────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <img class="about-img" src="photo2.jpg" alt="Боряна Миткова – портрет" />
+  </div>
+  <div class="about-text reveal">
+    <p class="section-label" data-bg="За мен" data-en="About Me">За мен</p>
+    <h2 class="section-title" data-bg="Красота, <em>амбиция</em> и страст" data-en="Beauty, <em>ambition</em> & passion">Красота, <em>амбиция</em> и страст</h2>
+    <div class="divider"></div>
+    <p data-bg="Боряна Миткова е роден от Видин, България – жена, която превърна мечтите в корони. На 30 години тя е едно от най-разпознаваемите имена в българската модна индустрия." data-en="Boryana Mitkova was born in Vidin, Bulgaria – a woman who turned dreams into crowns. At 30 years old, she is one of the most recognizable names in the Bulgarian fashion industry.">
+      Боряна Миткова е родена от Видин, България – жена, която превърна мечтите в корони. На 30 години тя е едно от най-разпознаваемите имена в българската модна индустрия.
+    </p>
+    <p data-bg="Омъжена и майка на прекрасен син, Боряна успява да балансира семейния живот с блестяща кариера в модата. Нейната история е вдъхновение за всяка жена, която вярва, че упоритостта и красотата вървят ръка за ръка." data-en="Married and mother of a wonderful son, Boryana manages to balance family life with a brilliant career in fashion. Her story is an inspiration for every woman who believes that persistence and beauty go hand in hand.">
+      Омъжена и майка на прекрасен син, Боряна успява да балансира семейния живот с блестяща кариера в модата. Нейната история е вдъхновение за всяка жена, която вярва, че упоритостта и красотата вървят ръка за ръка.
+    </p>
+    <p data-bg="Винаги в света на модата, участвала в редица български телевизионни продукции, Боряна е истинска представителка на модерната българска жена – силна, красива и с характер." data-en="Always immersed in the world of fashion and featured in numerous Bulgarian television productions, Boryana is a true representative of the modern Bulgarian woman – strong, beautiful and full of character.">
+      Винаги в света на модата, участвала в редица български телевизионни продукции, Боряна е истинска представителка на модерната българска жена – силна, красива и с характер.
+    </p>
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-lbl" data-bg="Титли" data-en="Titles">Титли</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30</div>
+        <div class="stat-lbl" data-bg="Години" data-en="Years old">Години</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100+</div>
+        <div class="stat-lbl" data-bg="Конкурентки" data-en="Competitors">Конкурентки</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TITLES ─────────────────────────────────────────────────── -->
+<section id="titles">
+  <div class="reveal">
+    <p class="section-label" data-bg="Постижения" data-en="Achievements">Постижения</p>
+    <h2 class="section-title" data-bg="Короните на <em>Боряна</em>" data-en="The Crowns of <em>Boryana</em>">Короните на <em>Боряна</em></h2>
+  </div>
+  <p class="titles-intro reveal" data-bg="Тя е миската с най-много титли – всяка от тях е историята на упоритост, красота и вяра в собствените сили." data-en="She is the model with the most titles – each one a story of persistence, beauty and belief in oneself.">
+    Тя е миската с най-много титли – всяка от тях е историята на упоритост, красота и вяра в собствените сили.
+  </p>
+  <div class="titles-grid">
+    <div class="title-card reveal">
+      <div class="title-year">2024</div>
+      <div class="title-name" data-bg="Мисис България World" data-en="Mrs. Bulgaria World">Мисис България World</div>
+      <div class="title-desc" data-bg="Най-престижната титла за омъжена жена в България. Правото да представлява страната на Мисис Свят." data-en="The most prestigious title for a married woman in Bulgaria. The right to represent the country at Mrs. World.">Най-престижната титла за омъжена жена в България. Правото да представлява страната на Мисис Свят.</div>
+    </div>
+    <div class="title-card reveal">
+      <div class="title-year">2024</div>
+      <div class="title-name" data-bg="Секссимвол на годината" data-en="Sex Symbol of the Year">Секссимвол на годината</div>
+      <div class="title-desc" data-bg="Призната за най-желаната и харизматична жена в България за 2024 година." data-en="Recognized as the most desirable and charismatic woman in Bulgaria for 2024.">Призната за най-желаната и харизматична жена в България за 2024 година.</div>
+    </div>
+    <div class="title-card reveal">
+      <div class="title-year">2016</div>
+      <div class="title-name" data-bg="Мис Силикон" data-en="Miss Silicon">Мис Силикон</div>
+      <div class="title-desc" data-bg="Титлата, с която влезе в светлините на прожекторите и завинаги промени пътя си." data-en="The title that put her in the spotlight and forever changed her path.">Титлата, с която влезе в светлините на прожекторите и завинаги промени пътя си.</div>
+    </div>
+    <div class="title-card reveal">
+      <div class="title-year">Ранни</div>
+      <div class="title-name" data-bg="Мис Видин" data-en="Miss Vidin">Мис Видин</div>
+      <div class="title-desc" data-bg="Началото на пътешествието – победата в родния й град, която запали искрата." data-en="The beginning of the journey – a victory in her hometown that ignited the spark.">Началото на пътешествието – победата в родния й град, която запали искрата.</div>
+    </div>
+    <div class="title-card reveal">
+      <div class="title-year">Ранни</div>
+      <div class="title-name" data-bg="Еротичен Секссимвол" data-en="Erotic Sex Symbol">Еротичен Секссимвол</div>
+      <div class="title-desc" data-bg="Още едно признание за неустоимата красота и магнетичната й личност." data-en="Another recognition of her irresistible beauty and magnetic personality.">Още едно признание за неустоимата красота и магнетичната й личност.</div>
+    </div>
+    <div class="title-card reveal">
+      <div class="title-year">2025 →</div>
+      <div class="title-name" data-bg="Мисис Свят – Корея" data-en="Mrs. World – Korea">Мисис Свят – Корея</div>
+      <div class="title-desc" data-bg="Представя България сред над 100 участнички от цял свят на световния конкурс Мисис Свят." data-en="Representing Bulgaria among over 100 participants from around the world at the Mrs. World pageant.">Представя България сред над 100 участнички от цял свят на световния конкурс Мисис Свят.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ─────────────────────────────────────────────────── -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <p class="section-label" data-bg="Галерия" data-en="Gallery">Галерия</p>
+    <h2 class="section-title" data-bg="Кадри от <em>живота</em>" data-en="Moments from <em>life</em>">Кадри от <em>живота</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <!-- 12 снимки -->
+    <div class="gallery-item reveal" data-idx="0"><img class="gallery-img" src="photo1.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="1"><img class="gallery-img" src="photo2.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="2"><img class="gallery-img" src="photo3.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="3"><img class="gallery-img" src="photo4.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="4"><img class="gallery-img" src="photo5.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="5"><img class="gallery-img" src="photo6.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="6"><img class="gallery-img" src="photo7.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="7"><img class="gallery-img" src="photo8.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="8"><img class="gallery-img" src="photo9.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="9"><img class="gallery-img" src="photo10.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="10"><img class="gallery-img" src="photo11.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+    <div class="gallery-item reveal" data-idx="11"><img class="gallery-img" src="photo12.jpg" alt="Боряна Миткова" loading="lazy" /><div class="gallery-overlay"><span class="gallery-overlay-text" data-bg="Виж снимката" data-en="View photo">Виж снимката</span></div></div>
+  </div>
+</section>
+
+<!-- ── MEDIA ──────────────────────────────────────────────────── -->
+<section id="media">
+  <div class="reveal">
+    <p class="section-label" data-bg="Преса" data-en="Press">Преса</p>
+    <h2 class="section-title" data-bg="Боряна в <em>медиите</em>" data-en="Boryana in the <em>media</em>">Боряна в <em>медиите</em></h2>
+  </div>
+  <p class="media-intro reveal" data-bg="Нейната история привлича вниманието на водещи медии в страната. Ето какво пишат за нея." data-en="Her story attracts the attention of the country's leading media. Here is what they write about her.">
+    Нейната история привлича вниманието на водещи медии в страната. Ето какво пишат за нея.
+  </p>
+  <div class="media-cards">
+    <div class="media-card reveal">
+      <div class="media-source">Marica.bg · 2024</div>
+      <div class="media-headline" data-bg="Боряна Миткова стана Мисис България 2024 World" data-en="Boryana Mitkova became Mrs. Bulgaria 2024 World">Боряна Миткова стана Мисис България 2024 World</div>
+      <div class="media-body" data-bg='Красивата Мис Силикон 2016 извоюва нова престижна титла в колекцията си. Короната й дава изключителното право да участва на конкурса "Мисис Свят".' data-en='The beautiful Miss Silicon 2016 won a new prestigious title in her collection. The crown grants her the exclusive right to compete at the "Mrs. World" pageant.'>Красивата Мис Силикон 2016 извоюва нова престижна титла в колекцията си. Короната й дава изключителното право да участва на конкурса "Мисис Свят".</div>
+    </div>
+    <div class="media-card reveal">
+      <div class="media-source">BGDnes.bg · 2024</div>
+      <div class="media-headline" data-bg="Днес съм по-добра версия на Мис Силикон" data-en="Today I am a better version of Miss Silicon">Днес съм по-добра версия на Мис Силикон</div>
+      <div class="media-body" data-bg="Мисис България е не просто конкурс за красота, а инициатива да бъдем по-добри. Оценява се не само красотата отвън, а и качествата, които притежаваме. Добротата и човечността са моите най-големи качества." data-en="Mrs. Bulgaria is not just a beauty contest, but an initiative to be better. It evaluates not only outer beauty, but also the qualities we possess. Kindness and humanity are my greatest qualities.">"Мисис България е не просто конкурс за красота, а инициатива да бъдем по-добри. Оценява се не само красотата отвън, а и качествата, които притежаваме."</div>
+    </div>
+    <div class="media-card reveal">
+      <div class="media-source">Marica.bg · 2025</div>
+      <div class="media-headline" data-bg="Боряна стяга куфари за Мисис Свят в Корея" data-en="Boryana packs her bags for Mrs. World in Korea">Боряна стяга куфари за Мисис Свят в Корея</div>
+      <div class="media-body" data-bg="Бившата Мис Силикон ще представи родината ни на световния конкурс Мисис Свят. На финала ще участват над 100 момичета от различни държави." data-en="The former Miss Silicon will represent our country at the world Mrs. World pageant. The final will feature over 100 girls from different countries.">Бившата Мис Силикон ще представи родината ни на световния конкурс Мисис Свят. На финала ще участват над 100 момичета от различни държави.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ─────────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <p class="section-label" style="justify-content:center" data-bg="Свържи се" data-en="Connect">Свържи се</p>
+    <h2 class="section-title" data-bg="Последвай <em>Боряна</em>" data-en="Follow <em>Boryana</em>">Последвай <em>Боряна</em></h2>
+    <div class="divider" style="margin:2rem auto"></div>
+    <p class="contact-text" data-bg="Следи живота, модата и пътуванията на Боряна в социалните мрежи. Тя ще ти покаже, че всяка жена може да постигне мечтите си с воля и красота." data-en="Follow Boryana's life, fashion and travels on social media. She will show you that every woman can achieve her dreams with will and beauty.">
+      Следи живота, модата и пътуванията на Боряна в социалните мрежи. Тя ще ти покаже, че всяка жена може да постигне мечтите си с воля и красота.
+    </p>
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/borqna.mitkova/" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <a class="social-btn" href="https://www.facebook.com/profile.php?id=100001135810964" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        Facebook
+      </a>
+      <button class="social-btn" onclick="shareFb()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        <span data-bg="Сподели" data-en="Share">Сподели</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <span class="footer-logo">Боряна Миткова</span>
+  <span class="footer-copy">© 2024 – 2025 · Мисис България World</span>
+</footer>
+
+<!-- ── LIGHTBOX ───────────────────────────────────────────────── -->
+<div class="lb" id="lb">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-prev" id="lbPrev">‹</button>
+  <img class="lb-img" id="lbImg" src="" alt="" />
+  <button class="lb-next" id="lbNext">›</button>
+</div>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────────── -->
+<script>
+/* ── THEME ── */
+const themeBtn = document.getElementById('themeBtn');
+let dark = false;
+themeBtn.addEventListener('click', () => {
+  dark = !dark;
+  document.body.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeBtn.textContent = dark ? '☀' : '☾';
+});
+
+/* ── LANGUAGE ── */
+const langBtn = document.getElementById('langBtn');
+let isEn = false;
+function applyLang() {
+  const attr = isEn ? 'data-en' : 'data-bg';
+  document.querySelectorAll('[' + attr + ']').forEach(el => {
+    const val = el.getAttribute(attr);
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.placeholder = val;
+    } else {
+      el.innerHTML = val;
+    }
+  });
+  langBtn.textContent = isEn ? 'БГ' : 'EN';
+  document.documentElement.lang = isEn ? 'en' : 'bg';
+}
+langBtn.addEventListener('click', () => {
+  isEn = !isEn;
+  applyLang();
+});
+
+/* ── LIGHTBOX ── */
+const galleryImgs = Array.from(document.querySelectorAll('.gallery-item img')).map(i => i.src);
+let lbIdx = 0;
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lbImg');
+document.querySelectorAll('.gallery-item').forEach((item, idx) => {
+  item.addEventListener('click', () => { lbIdx = idx; openLb(); });
+});
+function openLb() {
+  lbImg.src = galleryImgs[lbIdx];
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb() {
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('lbClose').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.getElementById('lbPrev').addEventListener('click', () => { lbIdx = (lbIdx - 1 + galleryImgs.length) % galleryImgs.length; openLb(); });
+document.getElementById('lbNext').addEventListener('click', () => { lbIdx = (lbIdx + 1) % galleryImgs.length; openLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + galleryImgs.length) % galleryImgs.length; openLb(); }
+  if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % galleryImgs.length; openLb(); }
+});
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── SHARE FB ── */
+function shareFb() {
+  const url = encodeURIComponent(window.location.href);
+  window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, '_blank', 'width=600,height=400');
+}
+</script>
+</body>
+</html>
